@@ -1353,7 +1353,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="wrap hp-footer-bottom">
-          <p>© {new Date().getFullYear()} Bellora LMS. All rights reserved.</p>
+          <p>© 2026 Bellora LMS. All rights reserved.</p>
           <nav aria-label="Legal">
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
