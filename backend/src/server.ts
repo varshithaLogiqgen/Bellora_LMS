@@ -32,6 +32,7 @@ app.use(
   }),
 );
 
+app.set("trust proxy", 1);
 app.use(express.json({ limit: "1mb" }));
 app.use(sessionMiddleware);
 app.use("/api/auth", authRouter);
