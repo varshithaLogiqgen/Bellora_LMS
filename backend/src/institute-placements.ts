@@ -246,7 +246,7 @@ router.post("/:organizationId/admin/opportunities", async (req, res, next) => {
 
     const parsed = opportunityWriteSchema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ success: false, message: parsed.error.errors[0]?.message ?? "Validation error" });
+      res.status(400).json({ success: false, message: parsed.error.issues[0]?.message ?? "Validation error" });
       return;
     }
     const d = parsed.data;
@@ -356,7 +356,7 @@ router.patch("/:organizationId/admin/opportunities/:placementId", async (req, re
 
     const parsed = opportunityWriteSchema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ success: false, message: parsed.error.errors[0]?.message ?? "Validation error" });
+      res.status(400).json({ success: false, message: parsed.error.issues[0]?.message ?? "Validation error" });
       return;
     }
     const d = parsed.data;
@@ -587,7 +587,7 @@ router.patch("/:organizationId/admin/registrations/:registrationId", async (req,
 
     const parsed = statusUpdateSchema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ success: false, message: parsed.error.errors[0]?.message ?? "Validation error" });
+      res.status(400).json({ success: false, message: parsed.error.issues[0]?.message ?? "Validation error" });
       return;
     }
     const { status: newStatus, reason } = parsed.data;
