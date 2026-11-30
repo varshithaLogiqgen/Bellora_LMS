@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, type ReactNode } from "react";
+import React, { Suspense, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import styles from "../../company/_components/BelloraDashboard.module.css";
@@ -152,7 +152,7 @@ function SidebarIcon({ label }: { label: string }) {
   );
 }
 
-export default function InstituteWorkspace({
+function InstituteWorkspaceContent({
   role,
   children,
   actions,
@@ -578,5 +578,15 @@ export default function InstituteWorkspace({
       />
       <WelcomeToast name={account.full_name} prevLoginAt={prevLoginAt} />
     </div>
+  );
+}
+
+export default function InstituteWorkspace(
+  props: Parameters<typeof InstituteWorkspaceContent>[0],
+) {
+  return (
+    <Suspense fallback={<p>Loading workspace…</p>}>
+      <InstituteWorkspaceContent {...props} />
+    </Suspense>
   );
 }
