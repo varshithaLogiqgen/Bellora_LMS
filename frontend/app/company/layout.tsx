@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { CompanyAccountProvider } from "./_components/CompanyAccount";
 import { clearMeCache, fetchMe } from "../_lib/meCache";
+import { API_BASE } from "../_lib/api";
 
 const requiredRoles: Record<string, string> = {
   admin: "company_admin",
@@ -108,7 +109,7 @@ function CompanyLayoutContent({ children }: { children: ReactNode }) {
 
     try {
       const response = await fetch(
-        "http://localhost:4000/api/auth/logout",
+        `${API_BASE}/auth/logout`,
         {
           method: "POST",
           credentials: "include",

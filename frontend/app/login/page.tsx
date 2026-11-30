@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { markLogin } from "../_components/WelcomeToast";
 import { clearMeCache } from "../_lib/meCache";
+import { API_BASE } from "../_lib/api";
 
 type LearningArea = "company" | "institute";
 
@@ -76,7 +77,7 @@ function LoginForm() {
       if (isPlatformMode) body.mode = "platform";
 
       const response = await fetch(
-        "http://localhost:4000/api/auth/login",
+       `${API_BASE}/auth/login`,
         {
           method: "POST",
           credentials: "include",

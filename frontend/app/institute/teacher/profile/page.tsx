@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { fetchMe } from "../../../_lib/meCache";
+import { API_BASE } from "../../../_lib/api";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
 import p from "./TeacherProfile.module.css";
 
-const API = `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api"}/auth`;
+const API = `${API_BASE}/auth`;
 
 type Certification = { name: string; issuer: string; year: string };
 

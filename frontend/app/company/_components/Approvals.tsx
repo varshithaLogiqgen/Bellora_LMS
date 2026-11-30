@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import ReviewHistory from "./ReviewHistory";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/contributions";
+const API = `${API_BASE}/auth/contributions`;
 
 type Decision = "approved" | "changes_requested" | "rejected";
 type Scope = "pending" | "all";

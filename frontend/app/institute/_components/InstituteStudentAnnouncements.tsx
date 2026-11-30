@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import styles from "../../company/_components/BelloraDashboard.module.css";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-announcements";
+const API = `${API_BASE}/auth/institute-announcements`;
 
 interface AnnCard {
   id: string;
@@ -84,7 +85,7 @@ export default function InstituteStudentAnnouncements() {
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:4000/api/auth/me", { credentials: "include", cache: "no-store" })
+    fetch(`${API_BASE}/auth/me`, { credentials: "include", cache: "no-store" })
       .then((r) => r.json())
       .then((data: { memberships: { organization_id: string; organization_type: string; role: string }[] }) => {
         const ws = data.memberships.find((m) => m.organization_type === "institute" && m.role === "student");

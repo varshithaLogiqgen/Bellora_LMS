@@ -5,8 +5,9 @@ import Link from "next/link";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
 import { fetchMe } from "../../../_lib/meCache";
 import FlameDay from "../../_components/FlameDay";
+import { API_BASE } from "../../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-attendance";
+const API = `${API_BASE}/auth/institute-attendance`;
 
 type LoginDay = { login_date: string; first_login_at: string };
 

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { API_BASE } from "../_lib/api";
 
 type Membership = {
   organization_id: string;
@@ -62,7 +63,7 @@ export default function DashboardEntrance() {
 
     async function openDashboard() {
       try {
-        const response = await fetch("http://localhost:4000/api/auth/me", {
+        const response = await fetch(`${API_BASE}/auth/me`, {
           credentials: "include",
           cache: "no-store",
         });
@@ -86,7 +87,7 @@ export default function DashboardEntrance() {
         }
 
         if (memberships.length === 0) {
-          const platformCheck = await fetch("http://localhost:4000/api/super-admin/me", {
+          const platformCheck = await fetch(`${API_BASE}/super-admin/me`, {
             credentials: "include",
             cache: "no-store",
           });
@@ -113,7 +114,7 @@ export default function DashboardEntrance() {
 
   async function signOut() {
     try {
-      const response = await fetch("http://localhost:4000/api/auth/logout", {
+      const response = await fetch(`${API_BASE}/auth/logout`, {
         method: "POST",
         credentials: "include",
       });

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
 import cc from "../course-content/CourseContent.module.css";
 import as_ from "./Assessments.module.css";
+import { API_BASE } from "../../../_lib/api";
 
 type Batch = { id: string; name: string; course_id: string; course_title: string };
 type Course = { id: string; title: string };
@@ -11,8 +12,7 @@ type Chapter = { id: string; title: string };
 type Submission = { submission_id: string; full_name: string; email: string; submission_url: string | null; submitted_at: string | null; score: number | null; feedback: string | null; graded_at: string | null; released_at: string | null; state: string };
 type Assessment = { id: string; title: string; instructions: string; deadline: string | null; maximum_score: number; submission_format: string; status: string; _expanded?: boolean; _submissions?: Submission[]; _loadingSubmissions?: boolean };
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
-const API = `${BASE}/auth`;
+const API = `${API_BASE}/auth`;
 
 function BatchModal({ batches, onConfirm, onClose }: {
   batches: { id: string; name: string }[];

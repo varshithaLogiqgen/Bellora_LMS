@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-bulk-import";
+const API = `${API_BASE}/auth/institute-bulk-import`;
 
 type RowStatus = "ready" | "skipped" | "needs_correction";
 type PreviewRow = {

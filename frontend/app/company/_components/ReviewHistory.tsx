@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/contributions";
+const API = `${API_BASE}/auth/contributions`;
 
 type HistoryItem = {
   id: string;

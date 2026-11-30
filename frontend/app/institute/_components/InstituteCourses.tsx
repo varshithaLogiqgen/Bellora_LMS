@@ -4,8 +4,9 @@ import { useEffect, useState, useRef, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { InstituteRole } from "./InstituteWorkspace";
 import styles from "../../company/_components/BelloraDashboard.module.css";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth";
+const API = `${API_BASE}/auth`;
 
 type Workspace = {
   organization_id: string;

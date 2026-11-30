@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "../../company/_components/BelloraDashboard.module.css";
 import { fetchMe } from "../../_lib/meCache";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth";
+const API = `${API_BASE}/auth`;
 
 type BatchStat = {
   id: string;

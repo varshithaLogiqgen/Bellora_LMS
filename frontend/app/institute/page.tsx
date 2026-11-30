@@ -3,8 +3,9 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { API_BASE } from "../_lib/api";
 
-const API = "http://localhost:4000/api/auth";
+const API = `${API_BASE}/auth`;
 
 export default function InstitutePage() {
   const router = useRouter();

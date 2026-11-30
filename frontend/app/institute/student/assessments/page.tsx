@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
+import { API_BASE } from "../../../_lib/api";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
-const API = `${BASE}/auth`;
+const API = `${API_BASE}/auth`;
 
 type EnrolledCourse = { batch_id: string; batch_name: string; course_id: string; course_title: string };
 

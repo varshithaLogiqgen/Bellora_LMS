@@ -2,8 +2,9 @@
 
 import { useEffect, useState, useCallback } from "react";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
+import { API_BASE } from "../../../_lib/api";
 
-const API = "http://localhost:4000/api/auth";
+const API = `${API_BASE}/auth`;
 
 type Stats = {
   enrollments: number;

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
 import cc from "./CourseContent.module.css";
+import { API_BASE } from "../../../_lib/api";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -32,8 +33,7 @@ type Chapter = {
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
-const API = `${BASE}/auth`;
+const API = `${API_BASE}/auth`;
 
 function formatBytes(bytes?: number): string {
   if (!bytes) return "";
@@ -186,7 +186,7 @@ export default function TeacherCourseContentPage() {
   // ── Load org + batches ──
   useEffect(() => {
     void (async () => {
-      const r = await fetch(`${BASE}/auth/me`, { credentials: "include" });
+      const r = await fetch(`${API_BASE}/auth/me`, { credentials: "include" });
       if (!r.ok) return;
       const d = await r.json();
       const inst = (d.memberships ?? []).find(

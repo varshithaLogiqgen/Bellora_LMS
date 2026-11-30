@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
+import { API_BASE } from "../../../_lib/api";
 
-const API = "http://localhost:4000/api/auth";
+const API = `${API_BASE}/auth`;
 
 type Workspace = { organization_id: string; organization_name: string; organization_type: string; role: string };
 type Teacher = { membership_id: string; full_name: string; email: string };

@@ -2,8 +2,9 @@
 
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import styles from "./BelloraDashboard.module.css";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth";
+const API = `${API_BASE}/auth`;
 
 type RoleFilter = "employee" | "manager";
 type Role = "employee" | "manager" | "company_admin";

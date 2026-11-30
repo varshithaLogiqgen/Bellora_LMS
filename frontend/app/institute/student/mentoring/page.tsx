@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
+import { API_BASE } from "../../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-mentoring";
+const API = `${API_BASE}/auth/institute-mentoring`;
 
 type SessionStatus = "pending" | "new_time_proposed" | "confirmed" | "declined" | "cancelled" | "completed";
 
@@ -109,7 +110,7 @@ export default function StudentMentoringPage() {
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:4000/api/auth/me", { credentials: "include", cache: "no-store" })
+    fetch(`${API_BASE}/auth/me`, { credentials: "include", cache: "no-store" })
       .then((r) => r.json())
       .then((data: { memberships: { organization_id: string; organization_type: string; role: string }[] }) => {
         const ws = data.memberships.filter(

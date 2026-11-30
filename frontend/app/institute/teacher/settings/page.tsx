@@ -5,6 +5,7 @@ import styles from "../../../company/_components/BelloraDashboard.module.css";
 import cc from "../course-content/CourseContent.module.css";
 import st from "./Settings.module.css";
 import AvatarUploader from "../../../_components/AvatarUploader";
+import { API_BASE } from "../../../_lib/api";
 
 type Me = {
   full_name: string;
@@ -12,8 +13,7 @@ type Me = {
   avatar_url?: string | null;
 };
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
-const API = `${BASE}/auth`;
+const API = `${API_BASE}/auth`;
 
 export default function TeacherSettingsPage() {
   const [me, setMe] = useState<Me | null>(null);
@@ -34,7 +34,7 @@ export default function TeacherSettingsPage() {
   const [notifAnnouncement, setNotifAnnouncement] = useState(true);
 
   useEffect(() => {
-    void fetch(`${BASE}/auth/me`, { credentials: "include" })
+    void fetch(`${API_BASE}/auth/me`, { credentials: "include" })
       .then(r => r.json())
       .then(d => { if (d.user) { setMe(d.user); setAvatarUrl(d.user.avatar_url ?? null); } });
   }, []);

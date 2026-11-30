@@ -2,8 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { clearMeCache } from "../_lib/meCache";
-
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
+import { API_BASE } from "../_lib/api";
 
 interface AvatarUploaderProps {
   name: string;
@@ -57,7 +56,7 @@ export default function AvatarUploader({ name, avatarUrl, onSaved, size = 80 }: 
     try {
       const dataUrl = await resizeToDataUrl(file);
       setPreview(dataUrl);
-      const res = await fetch(`${BASE}/auth/avatar`, {
+      const res = await fetch(`${API_BASE}/auth/avatar`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -77,7 +76,7 @@ export default function AvatarUploader({ name, avatarUrl, onSaved, size = 80 }: 
   async function removeAvatar() {
     setSaving(true); setError("");
     try {
-      await fetch(`${BASE}/auth/avatar`, {
+      await fetch(`${API_BASE}/auth/avatar`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

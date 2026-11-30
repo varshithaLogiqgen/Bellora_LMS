@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CalendarCheck } from "lucide-react";
 import { fetchMe } from "../../_lib/meCache";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-attendance";
+const API = `${API_BASE}/auth/institute-attendance`;
 
 type Summary = {
   present: number;

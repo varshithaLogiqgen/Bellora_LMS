@@ -1,3 +1,5 @@
+import { API_BASE } from "./api";
+
 const CACHE_KEY = "bellora_me_v1";
 const TTL_MS = 20_000; // 20 seconds — matches server Cache-Control max-age
 
@@ -39,7 +41,7 @@ export async function fetchMe(signal?: AbortSignal): Promise<MeResponse> {
     }
   } catch {}
 
-  const response = await fetch("http://localhost:4000/api/auth/me", {
+  const response = await fetch(`${API_BASE}/auth/me`, {
     credentials: "include",
     cache: "no-store",
     signal,

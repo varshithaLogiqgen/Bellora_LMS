@@ -3,8 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
 import AvatarUploader from "../../../_components/AvatarUploader";
-
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
+import { API_BASE } from "../../../_lib/api";
 
 type Tab = "profile" | "security" | "notifications" | "institute" | "whatsapp";
 type Me = { full_name: string; email: string; avatar_url?: string | null };
@@ -50,7 +49,7 @@ export default function AdminSettingsPage() {
   const [waAvailable, setWaAvailable] = useState(false);
 
   useEffect(() => {
-    void fetch(`${BASE}/auth/me`, { credentials: "include", cache: "no-store" })
+    void fetch(`${API_BASE}/auth/me`, { credentials: "include", cache: "no-store" })
       .then((r) => r.json())
       .then((d: { user?: Me; memberships?: { organization_id: string; organization_type: string; role: string }[] }) => {
         if (d.user) { setMe(d.user); setFullName(d.user.full_name); setAvatarUrl(d.user.avatar_url ?? null); }
@@ -61,7 +60,7 @@ export default function AdminSettingsPage() {
 
   useEffect(() => {
     if (!orgId) return;
-    void fetch(`${BASE}/auth/institute-settings/${orgId}`, { credentials: "include", cache: "no-store" })
+    void fetch(`${API_BASE}/auth/institute-settings/${orgId}`, { credentials: "include", cache: "no-store" })
       .then((r) => r.json())
       .then((d: { success?: boolean; settings?: InstituteSettings }) => {
         if (d.settings) setInstSettings(d.settings);
@@ -73,7 +72,7 @@ export default function AdminSettingsPage() {
     if (!orgId) return;
     setWaLoading(true);
     try {
-      const r = await fetch(`${BASE}/auth/institute-whatsapp/${orgId}/whatsapp/admin/members`, { credentials: "include", cache: "no-store" });
+      const r = await fetch(`${API_BASE}/auth/institute-whatsapp/${orgId}/whatsapp/admin/members`, { credentials: "include", cache: "no-store" });
       const d = await r.json() as { success?: boolean; members?: WaMember[] };
       if (d.members) {
         setWaMembers(d.members);
@@ -88,7 +87,7 @@ export default function AdminSettingsPage() {
   useEffect(() => {
     if (activeTab === "whatsapp" && orgId) {
       void loadWaMembers();
-      fetch(`${BASE}/auth/institute-whatsapp/${orgId}/whatsapp`, { credentials: "include", cache: "no-store" })
+      fetch(`${API_BASE}/auth/institute-whatsapp/${orgId}/whatsapp`, { credentials: "include", cache: "no-store" })
         .then((r) => r.json())
         .then((d: { whatsapp_available?: boolean }) => setWaAvailable(d.whatsapp_available ?? false))
         .catch(() => {});
@@ -129,7 +128,7 @@ export default function AdminSettingsPage() {
       setWaSaving(false); return;
     }
     try {
-      const r = await fetch(`${BASE}/auth/institute-whatsapp/${orgId}/whatsapp/admin/bulk-update`, {
+      const r = await fetch(`${API_BASE}/auth/institute-whatsapp/${orgId}/whatsapp/admin/bulk-update`, {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ members: entries }),
@@ -152,7 +151,7 @@ export default function AdminSettingsPage() {
       .map((m) => ({ user_id: m.user_id, whatsapp_opted_in: false }));
     if (!entries.length) { setWaError("Select at least one member"); setWaSaving(false); return; }
     try {
-      const r = await fetch(`${BASE}/auth/institute-whatsapp/${orgId}/whatsapp/admin/bulk-update`, {
+      const r = await fetch(`${API_BASE}/auth/institute-whatsapp/${orgId}/whatsapp/admin/bulk-update`, {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ members: entries }),
@@ -171,7 +170,7 @@ export default function AdminSettingsPage() {
     if (!orgId || waSaving) return;
     setWaSaving(true); setWaError(""); setWaSuccess("");
     try {
-      const r = await fetch(`${BASE}/auth/institute-whatsapp/${orgId}/whatsapp/admin/enable-all`, {
+      const r = await fetch(`${API_BASE}/auth/institute-whatsapp/${orgId}/whatsapp/admin/enable-all`, {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ role: waRoleFilter === "all" ? "all" : waRoleFilter }),
@@ -190,7 +189,7 @@ export default function AdminSettingsPage() {
     setProfileError(""); setProfileSuccess("");
     if (!fullName.trim()) { setProfileError("Full name cannot be empty"); return; }
     setProfileSaving(true);
-    const res = await fetch(`${BASE}/auth/profile`, {
+    const res = await fetch(`${API_BASE}/auth/profile`, {
       method: "PATCH", credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ fullName: fullName.trim() }),
@@ -209,7 +208,7 @@ export default function AdminSettingsPage() {
     if (newPw.length < 12) { setPwError("New password must be at least 12 characters"); return; }
     if (newPw !== confirmPw) { setPwError("New passwords do not match"); return; }
     setPwSaving(true);
-    const res = await fetch(`${BASE}/auth/password/change`, {
+    const res = await fetch(`${API_BASE}/auth/password/change`, {
       method: "POST", credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ currentPassword: currentPw, newPassword: newPw }),
@@ -229,7 +228,7 @@ export default function AdminSettingsPage() {
     if (instSettings.contact_email !== undefined) body.contact_email = instSettings.contact_email;
     if (instSettings.website !== undefined) body.website = instSettings.website;
     body.enrollment_requires_approval = instSettings.enrollment_requires_approval;
-    const res = await fetch(`${BASE}/auth/institute-settings/${orgId}`, {
+    const res = await fetch(`${API_BASE}/auth/institute-settings/${orgId}`, {
       method: "PATCH", credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),

@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { fetchMe } from "../../_lib/meCache";
 import styles from "../../company/_components/BelloraDashboard.module.css";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-attendance";
+const API = `${API_BASE}/auth/institute-attendance`;
 
 type Batch = {
   id: string;

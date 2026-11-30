@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/notifications";
+const API = `${API_BASE}/auth/notifications`;
 
 type Notification = {
   id: string;

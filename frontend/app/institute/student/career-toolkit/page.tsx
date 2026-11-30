@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import InstituteCareerToolkit from "../../_components/InstituteCareerToolkit";
+import { API_BASE } from "../../../_lib/api";
 
 type Workspace = { organization_id: string; role: string; organization_type: string };
 
@@ -11,7 +12,7 @@ export default function CareerToolkitPage() {
   const [error, setError]     = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:4000/api/auth/me", { credentials: "include", cache: "no-store" })
+    fetch(`${API_BASE}/auth/me`, { credentials: "include", cache: "no-store" })
       .then((r) => r.json())
       .then((data: { memberships?: Workspace[] }) => {
         const ws = (data.memberships ?? []).find(

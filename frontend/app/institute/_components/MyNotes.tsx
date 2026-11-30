@@ -3,8 +3,9 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import styles from "../../company/_components/BelloraDashboard.module.css";
 import { fetchMe } from "../../_lib/meCache";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-notes";
+const API = `${API_BASE}/auth/institute-notes`;
 
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
 const GOOGLE_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_API_KEY ?? "";

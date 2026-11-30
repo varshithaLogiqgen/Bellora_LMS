@@ -3,8 +3,9 @@
 import { useEffect, useState, useCallback } from "react";
 import styles from "../../company/_components/BelloraDashboard.module.css";
 import { fetchMe } from "../../_lib/meCache";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-goals";
+const API = `${API_BASE}/auth/institute-goals`;
 
 type Goal = {
   id: string; outcome: string; deadline: string; level: string;

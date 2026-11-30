@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
+import { API_BASE } from "../../_lib/api";
 
-const AUTH_API = "http://localhost:4000/api/auth";
+const AUTH_API = `${API_BASE}/auth`;
 const field = "block w-full rounded-lg border border-slate-300 p-2";
 const button = "rounded-lg border px-3 py-2 disabled:opacity-50";
 

@@ -5,9 +5,10 @@ import Link from "next/link";
 import styles from "../../company/_components/BelloraDashboard.module.css";
 import FlameDay from "./FlameDay";
 import InstituteGoalDashboardCard from "./InstituteGoalDashboardCard";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth";
-const ATT_API = "http://localhost:4000/api/auth/institute-attendance";
+const API = `${API_BASE}/auth`;
+const ATT_API = `${API_BASE}/auth/institute-attendance`;
 
 const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAY_LABELS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];

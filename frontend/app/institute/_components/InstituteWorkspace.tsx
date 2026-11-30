@@ -8,6 +8,7 @@ import InstituteNotificationBell from "./InstituteNotificationBell";
 import { clearMeCache, fetchMe } from "../../_lib/meCache";
 import AskBellora from "../../_components/AskBellora";
 import WelcomeToast from "../../_components/WelcomeToast";
+import { API_BASE } from "../../_lib/api";
 import UserAvatar from "../../_components/UserAvatar";
 import {
   LayoutDashboard, Users, BookOpen, ScanSearch, ClipboardList,
@@ -246,7 +247,7 @@ function InstituteWorkspaceContent({
         const sessionKey = `wt_shown_${oid}`;
         if (!sessionStorage.getItem(sessionKey)) {
           sessionStorage.setItem(sessionKey, "1");
-          fetch("http://localhost:4000/api/auth/workspace-enter", {
+          fetch(`${API_BASE}/auth/workspace-enter`, {
             method: "POST",
             credentials: "include",
             headers: { "Content-Type": "application/json" },
@@ -281,7 +282,7 @@ function InstituteWorkspaceContent({
   async function signOut() {
     setSigningOut(true);
     try {
-      const response = await fetch("http://localhost:4000/api/auth/logout", {
+      const response = await fetch(`${API_BASE}/auth/logout`, {
         method: "POST",
         credentials: "include",
       });

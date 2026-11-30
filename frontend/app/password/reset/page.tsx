@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
+import { API_BASE } from "../../_lib/api";
 
 export default function ResetPasswordPage() {
   return (
@@ -36,7 +37,7 @@ function ResetPasswordForm() {
     setError("");
     setMessage("");
     try {
-      const response = await fetch("http://localhost:4000/api/auth/password/reset", {
+      const response = await fetch(`${API_BASE}/auth/password/reset`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

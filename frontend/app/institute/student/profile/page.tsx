@@ -5,8 +5,9 @@ import Link from "next/link";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
 import UserAvatar from "../../../_components/UserAvatar";
 import { fetchMe } from "../../../_lib/meCache";
+import { API_BASE } from "../../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-student-profile";
+const API = `${API_BASE}/auth/institute-student-profile`;
 
 type ExtraLink = { label: string; url: string };
 type FeaturedProject = {

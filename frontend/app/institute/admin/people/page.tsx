@@ -4,8 +4,9 @@ import { useEffect, useState, useRef, type FormEvent } from "react";
 import type { InstituteRole } from "../../_components/InstituteWorkspace";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
 import InstituteBulkImport from "../../_components/InstituteBulkImport";
+import { API_BASE } from "../../../_lib/api";
 
-const API = "http://localhost:4000/api/auth";
+const API = `${API_BASE}/auth`;
 const PAGE_SIZE = 5;
 
 type Workspace = {

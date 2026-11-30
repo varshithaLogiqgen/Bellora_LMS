@@ -4,8 +4,9 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
 import MicCheck from "./_components/MicCheck";
 import VoiceInterviewRoom from "./_components/VoiceInterviewRoom";
+import { API_BASE } from "../../../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-interview-prep";
+const API = `${API_BASE}/auth/institute-interview-prep`;
 
 type Question = {
   id: string;

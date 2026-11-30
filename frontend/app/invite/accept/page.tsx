@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { API_BASE } from "../../_lib/api";
 
 type Invitation = {
   email: string;
@@ -13,7 +14,7 @@ type Invitation = {
   signedInMatches: boolean;
 };
 
-const API = "http://localhost:4000/api/auth";
+const API = `${API_BASE}/auth`;
 
 export default function AcceptInvitationPage() {
   return (

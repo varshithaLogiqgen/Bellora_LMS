@@ -15,6 +15,7 @@ import { fetchMe } from "../../_lib/meCache";
 import AskBellora from "../../_components/AskBellora";
 import WelcomeToast from "../../_components/WelcomeToast";
 import AvatarUploader from "../../_components/AvatarUploader";
+import { API_BASE } from "../../_lib/api";
 import {
     LayoutDashboard, Contact, Network, BookOpen, ClipboardList,
     UsersRound, ClipboardCheck, ShieldCheck, GraduationCap, ScanSearch,
@@ -92,7 +93,7 @@ type DashboardReport = {
     }[];
 };
 
-const AUTH_API = "http://localhost:4000/api/auth";
+const AUTH_API = `${API_BASE}/auth`;
 
 async function dashboardRequest<T>(url: string, signal: AbortSignal): Promise<T> {
     const response = await fetch(url, {
@@ -523,7 +524,7 @@ export default function BelloraDashboard({ role }: { role: Role }) {
                 const sessionKey = `wt_shown_${orgId}`;
                 if (!sessionStorage.getItem(sessionKey)) {
                     sessionStorage.setItem(sessionKey, "1");
-                    fetch("http://localhost:4000/api/auth/workspace-enter", {
+                    fetch(`${API_BASE}/auth/workspace-enter`, {
                         method: "POST",
                         credentials: "include",
                         headers: { "Content-Type": "application/json" },

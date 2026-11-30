@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
 import st from "./StudentSettings.module.css";
 import AvatarUploader from "../../../_components/AvatarUploader";
+import { API_BASE } from "../../../_lib/api";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
-const AUTH = `${BASE}/auth`;
+const AUTH = `${API_BASE}/auth`;
 
 type Tab = "profile" | "security" | "notifications";
 

@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "../../company/_components/BelloraDashboard.module.css";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-placement-exams";
+const API = `${API_BASE}/auth/institute-placement-exams`;
 
 // ── Types ────────────────────────────────────────────────────────────────────
 

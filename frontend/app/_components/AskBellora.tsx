@@ -10,10 +10,11 @@ import {
 } from "react";
 import styles from "./AskBellora.module.css";
 import { fetchMe } from "../_lib/meCache";
+import { API_BASE } from "../_lib/api";
 
-const API = "http://localhost:4000/api/auth/ask-bellora";
-const FILE_API = "http://localhost:4000/api/auth/contributions";
-const PDF_API = "http://localhost:4000/api/auth/ask-bellora/pdf-extract";
+const API = `${API_BASE}/auth/ask-bellora`;
+const FILE_API = `${API_BASE}/auth/contributions`;
+const PDF_API = `${API_BASE}/auth/ask-bellora/pdf-extract`;
 
 // ── Types ────────────────────────────────────────────────────────────────────
 

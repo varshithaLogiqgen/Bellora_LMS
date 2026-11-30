@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import InstituteStudentBatchChapters from "./InstituteStudentBatchChapters";
 import InstituteCompletionChecklist from "./InstituteCompletionChecklist";
 import InstituteAnnouncementPanel from "./InstituteAnnouncementPanel";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth";
+const API = `${API_BASE}/auth`;
 
 type Workspace = {
   organization_id: string;

@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-goals";
+const API = `${API_BASE}/auth/institute-goals`;
 
 type DashboardGoal = {
   id: string; outcome: string; deadline: string; level: string;

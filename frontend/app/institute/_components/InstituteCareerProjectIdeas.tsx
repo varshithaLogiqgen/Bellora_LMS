@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-career-toolkit";
+const API = `${API_BASE}/auth/institute-career-toolkit`;
 
 type Link = { label: string; url: string; type: string };
 type Milestone = { position: number; title: string; description: string };

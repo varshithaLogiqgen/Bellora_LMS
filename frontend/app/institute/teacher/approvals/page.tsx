@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
 import cc from "../course-content/CourseContent.module.css";
+import { API_BASE } from "../../../_lib/api";
 
 type Batch = { id: string; name: string };
 type Membership = {
@@ -34,8 +35,7 @@ type QueueItem = {
 };
 type Filter = "review" | "saved" | "released" | "all";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
-const API = `${BASE}/auth`;
+const API = `${API_BASE}/auth`;
 
 async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(url, { ...options, credentials: "include" });
@@ -95,7 +95,7 @@ export default function TeacherApprovalsPage() {
     void (async () => {
       try {
         const account = await request<{ memberships?: Membership[] }>(
-          `${BASE}/auth/me`,
+          `${API_BASE}/auth/me`,
           options,
         );
         const membership = account.memberships?.find(

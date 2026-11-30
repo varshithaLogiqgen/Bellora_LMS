@@ -2,9 +2,10 @@
 
 import { useEffect, useState, useCallback } from "react";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
+import { API_BASE } from "../../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-attendance";
-const ATT_API = "http://localhost:4000/api/auth";
+const API = `${API_BASE}/auth/institute-attendance`;
+const ATT_API = `${API_BASE}/auth`;
 
 type Workspace = { organization_id: string; organization_type: string; role: string };
 type Batch = { id: string; name: string };

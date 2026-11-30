@@ -6,8 +6,9 @@ import {
   useState,
   type FormEvent,
 } from "react";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/contributions";
+const API = `${API_BASE}/auth/contributions`;
 
 type Workspace = {
   id: string;

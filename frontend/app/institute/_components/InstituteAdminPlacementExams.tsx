@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import styles from "../../company/_components/BelloraDashboard.module.css";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-placement-exams";
-const BATCHES_API = "http://localhost:4000/api/auth/institute-batches";
+const API = `${API_BASE}/auth/institute-placement-exams`;
+const BATCHES_API = `${API_BASE}/auth/institute-batches`;
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -669,7 +670,7 @@ function ExamShortlist({ orgId, exam, onBack }: { orgId: string; exam: Exam; onB
     const message = `We are pleased to announce the shortlisted candidates for ${exam.title}:\n\n${names}\n\nCongratulations to all shortlisted students. Further details will be shared shortly.`;
 
     try {
-      const r = await fetch(`http://localhost:4000/api/auth/institute-announcements/${orgId}/admin/announcements`, {
+      const r = await fetch(`${API_BASE}/auth/institute-announcements/${orgId}/admin/announcements`, {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

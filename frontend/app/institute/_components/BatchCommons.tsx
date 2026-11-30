@@ -3,8 +3,9 @@
 import { useEffect, useState, useCallback } from "react";
 import styles from "../../company/_components/BelloraDashboard.module.css";
 import { fetchMe } from "../../_lib/meCache";
+import { API_BASE } from "../../_lib/api";
 
-const API = "http://localhost:4000/api/auth/institute-batch-commons";
+const API = `${API_BASE}/auth/institute-batch-commons`;
 
 type Batch = { id: string; name: string; course_name: string };
 type Post = {

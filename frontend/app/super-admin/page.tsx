@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import styles from "../company/_components/BelloraDashboard.module.css";
 import AskBellora from "../_components/AskBellora";
 import WelcomeToast from "../_components/WelcomeToast";
+import { API_BASE } from "../_lib/api";
 
-const API = "http://localhost:4000/api/super-admin";
+const API = `${API_BASE}/super-admin`;
 
 type Section = "overview" | "organizations" | "invitations" | "activity";
 
@@ -239,7 +240,7 @@ export default function SuperAdminPage() {
   }, [section, authLoading, loadOverview, loadOrgs, loadInvitations, loadActivity]);
 
   async function signOut() {
-    await fetch("http://localhost:4000/api/auth/logout", { method: "POST", credentials: "include" });
+    await fetch(`${API_BASE}/auth/logout`, { method: "POST", credentials: "include" });
     router.replace("/login");
   }
 

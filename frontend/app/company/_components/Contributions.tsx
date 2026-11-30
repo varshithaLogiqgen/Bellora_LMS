@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import ReviewHistory from "./ReviewHistory";
-const API = "http://localhost:4000/api/auth/contributions";
+import { API_BASE } from "../../_lib/api";
+const API = `${API_BASE}/auth/contributions`;
 const maximumFileSize = 100 * 1024 * 1024;
 const allowedFileTypes = ".csv,.doc,.docx,.pdf,.ppt,.pptx,.txt,.xls,.xlsx,.mov,.mp4,.webm";
 

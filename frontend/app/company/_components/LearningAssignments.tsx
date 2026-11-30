@@ -6,8 +6,9 @@ import {
     useState,
     type FormEvent,
 } from "react";
+import { API_BASE } from "../../_lib/api";
 
-const AUTH_API = "http://localhost:4000/api/auth";
+const AUTH_API = `${API_BASE}/auth`;
 const LIBRARY_API = `${AUTH_API}/contributions`;
 const ASSIGNMENTS_API = `${AUTH_API}/learning-assignments`;
 

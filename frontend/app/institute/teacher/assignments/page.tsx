@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import styles from "../../../company/_components/BelloraDashboard.module.css";
 import cc from "../course-content/CourseContent.module.css";
 import qa from "./Assignments.module.css";
+import { API_BASE } from "../../../_lib/api";
 
 type Batch = { id: string; name: string; course_id: string; course_title: string };
 type Course = { id: string; title: string };
@@ -12,8 +13,7 @@ type QuizOption = { text: string };
 type QuizQuestion = { prompt: string; options: QuizOption[]; correctOptionIndex: number };
 type Quiz = { id: string; title: string; instructions: string; passing_score: number; attempt_limit: number | null; status: string; question_count?: number };
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
-const API = `${BASE}/auth`;
+const API = `${API_BASE}/auth`;
 
 function emptyQuestion(): QuizQuestion {
   return { prompt: "", options: [{ text: "" }, { text: "" }, { text: "" }, { text: "" }], correctOptionIndex: 0 };
